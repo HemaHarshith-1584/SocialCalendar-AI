@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialCalendar AI | Content Planner</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">✦</span>
+            <span>SocialCalendar<span class="logo-ai"> AI</span></span>
+        </div>
+
+        <div class="menu-label">WORKSPACE</div>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
+            <a href="#generator" class="nav-link">✦ AI Generator</a>
+            <a href="#calendar" class="nav-link">▣ Content Calendar</a>
+            <a href="#ideas" class="nav-link">💡 Content Ideas</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="upgrade-card">
+                <h3>✨ Create smarter</h3>
+                <p>Let AI plan your next social media campaign.</p>
+                <a href="#generator">Generate content →</a>
+            </div>
+            <p class="sidebar-footer">SocialCalendar AI © 2026</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Workspace / Dashboard</p>
+                <h2>Social Media Planner</h2>
+            </div>
+            <div class="profile">
+                <span class="notification">♧</span>
+                <div class="avatar">SC</div>
+                <div>
+                    <strong>Creator Studio</strong>
+                    <small>Free Workspace</small>
+                </div>
+            </div>
+        </header>
+
+        <section id="dashboard" class="welcome-section">
+            <div>
+                <p class="eyebrow">YOUR AI CONTENT ASSISTANT</p>
+                <h1>Plan less. <span>Create more.</span></h1>
+                <p>Build smarter social media strategies with AI-powered content calendars.</p>
+                <a href="#generator" class="primary-btn">✦ Generate My Calendar</a>
+            </div>
+            <div class="welcome-art">
+                <div class="art-circle">✦</div>
+                <div class="art-card card-one">📸 Instagram Post</div>
+                <div class="art-card card-two">🎬 Reel Idea</div>
+                <div class="art-card card-three">💬 New Caption</div>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon purple">▦</div>
+                <p>Total Posts</p>
+                <h2 id="totalPosts">0</h2>
+                <small>Planned content</small>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon blue">✦</div>
+                <p>AI Generated</p>
+                <h2 id="aiPosts">0</h2>
+                <small>Created with AI</small>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange">◷</div>
+                <p>Platforms</p>
+                <h2>4</h2>
+                <small>Social channels</small>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <p>Content Status</p>
+                <h2 id="plannedPosts">0</h2>
+                <small>Planned posts</small>
+            </div>
+        </section>
+
+        <section id="generator" class="section-card">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">POWERED BY GEMINI AI</p>
+                    <h2>✦ AI Content Calendar Generator</h2>
+                    <p>Tell us about your brand. AI will create your content plan.</p>
+                </div>
+                <span class="ai-badge">✦ AI Powered</span>
+            </div>
+
+            <form id="calendarForm">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Social Media Platform</label>
+                        <select id="platform" required>
+                            <option value="Instagram">Instagram</option>
+                            <option value="YouTube">YouTube</option>
+                            <option value="Facebook">Facebook</option>
+                            <option value="LinkedIn">LinkedIn</option>
+                            <option value="Multiple Platforms">Multiple Platforms</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Business / Content Niche</label>
+                        <input type="text" id="niche" placeholder="e.g. Fashion, Food, Technology" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Target Audience</label>
+                        <input type="text" id="audience" placeholder="e.g. College students, Professionals">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Marketing Goal</label>
+                        <select id="goal">
+                            <option value="Increase Engagement">Increase Engagement</option>
+                            <option value="Grow Followers">Grow Followers</option>
+                            <option value="Generate Leads">Generate Leads</option>
+                            <option value="Increase Brand Awareness">Brand Awareness</option>
+                            <option value="Promote Products">Promote Products</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Calendar Duration</label>
+                        <select id="duration">
+                            <option value="7 days">7 Days</option>
+                            <option value="14 days">14 Days</option>
+                            <option value="30 days">30 Days</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Posts Per Week</label>
+                        <select id="postsPerWeek">
+                            <option value="3">3 Posts</option>
+                            <option value="4">4 Posts</option>
+                            <option value="5">5 Posts</option>
+                            <option value="7">7 Posts</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="generate-btn" id="generateBtn">
+                    ✦ Generate My Content Calendar
+                </button>
+
+                <p id="loadingMessage" class="loading-message"></p>
+                <p id="errorMessage" class="error-message"></p>
+            </form>
+        </section>
+
+        <section id="calendar" class="section-card">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR CONTENT PLAN</p>
+                    <h2>📅 Generated Content Calendar</h2>
+                    <p>Your AI-generated social media posts appear here.</p>
+                </div>
+                <button id="downloadBtn" class="secondary-btn">↓ Download CSV</button>
+            </div>
+
+            <div id="calendarResults" class="calendar-results">
+                <div class="empty-state">
+                    <div>📅</div>
+                    <h3>Your calendar is waiting!</h3>
+                    <p>Generate your first AI content calendar to see your posts here.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="ideas" class="section-card">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">GET INSPIRED</p>
+                    <h2>💡 Content Creation Tips</h2>
+                </div>
+            </div>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <span>🎥</span>
+                    <h3>Create Reels</h3>
+                    <p>Use short videos to share engaging and memorable content.</p>
+                </div>
+                <div class="tip-card">
+                    <span>📚</span>
+                    <h3>Educate Your Audience</h3>
+                    <p>Share useful tips, tutorials and informative posts.</p>
+                </div>
+                <div class="tip-card">
+                    <span>💬</span>
+                    <h3>Encourage Engagement</h3>
+                    <p>Ask questions and invite followers to participate.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Made with ✦ by SocialCalendar AI | Smart Content Planning</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
